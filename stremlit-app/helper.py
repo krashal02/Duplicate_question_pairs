@@ -1,11 +1,16 @@
+import os
+import pickle
 import re
 from bs4 import BeautifulSoup
 import distance
 from fuzzywuzzy import fuzz
-import pickle
 import numpy as np
+import nltk
+nltk.download("stopwords")
+from nltk.corpus import stopwords
 
-cv = pickle.load(open('cv.pkl','rb'))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+cv = pickle.load(open(os.path.join(BASE_DIR, "cv.pkl"), "rb"))
 
 
 def test_common_words(q1,q2):
@@ -22,8 +27,7 @@ def test_total_words(q1,q2):
 def test_fetch_token_features(q1, q2):
     SAFE_DIV = 0.0001
 
-    STOP_WORDS = pickle.load(open('stopwords.pkl','rb'))
-
+    STOP_WORDS = set(stopwords.words("english"))  
     token_features = [0.0] * 8
 
     # Converting the Sentence into Tokens:

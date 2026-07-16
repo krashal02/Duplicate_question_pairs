@@ -1,19 +1,23 @@
 import streamlit as st
 import helper
 import pickle
+import os
 
-model = pickle.load(open('model.pkl','rb'))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-st.header('Duplicate Question Pairs')
+with open(os.path.join(BASE_DIR, "model.pkl"), "rb") as f:
+    model = pickle.load(f)
 
-q1 = st.text_input('Enter question 1')
-q2 = st.text_input('Enter question 2')
+st.header("Duplicate Question Pairs")
 
-if st.button('Find'):
-    query = helper.query_point_creator(q1,q2)
+q1 = st.text_input("Enter question 1")
+q2 = st.text_input("Enter question 2")
+
+if st.button("Find"):
+    query = helper.query_point_creator(q1, q2)
     result = model.predict(query)[0]
 
     if result:
-        st.header('Duplicate')
+        st.success("Duplicate")
     else:
-        st.header('Not Duplicate')
+        st.error("Not Duplicate")
