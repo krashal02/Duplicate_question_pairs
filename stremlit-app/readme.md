@@ -1,122 +1,60 @@
-# Duplicate Question Pair Detection using Machine Learning
+# 🤖 Duplicate Question Pair Detection
 
-## Overview
+A Machine Learning & NLP application that predicts whether two questions are semantically duplicate using the Quora Question Pairs dataset.
 
-This project detects whether two questions are semantically duplicate or not using Machine Learning and Natural Language Processing (NLP). It takes two user-input questions, extracts multiple handcrafted features along with text vectorization, and predicts whether both questions convey the same meaning.
+## 🚀 Live Demo
+https://duplicatequestionpairs-0203.streamlit.app/#duplicate-question-pairs
 
-The application is deployed using **Streamlit** for an interactive web interface.
+## ✨ Features
 
----
+- Duplicate Question Detection
+- NLP-based Text Preprocessing
+- CountVectorizer
+- Random Forest Classifier
+- Streamlit Web Application
 
-## Features
+## 🛠️ Tech Stack
 
-* Duplicate Question Pair Prediction
-* Text Preprocessing
-* Feature Engineering
-* CountVectorizer-based Text Representation
-* Random Forest Classifier
-* Interactive Streamlit Web Application
-* Trained model stored using Pickle
+- Python
+- Streamlit
+- Scikit-learn
+- NLTK
+- NumPy
+- BeautifulSoup
+- FuzzyWuzzy
 
----
+## 📂 Project Structure
 
-## Dataset
-
-* Quora Question Pairs Dataset
-* Contains thousands of pairs of questions labeled as duplicate or non-duplicate.
-
----
-
-## Machine Learning Pipeline
-
-1. Data Cleaning
-2. Text Preprocessing
-3. Feature Engineering
-4. CountVectorizer
-5. Feature Concatenation
-6. Random Forest Classification
-7. Model Serialization using Pickle
-
----
-
-## Technologies Used
-
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* NLTK
-* BeautifulSoup
-* Streamlit
-* Pickle
-
----
-
-## Project Structure
-
-```text
-Duplicate_question_pairs/
-│── app.py
-│── helper.py
-│── model.pkl
-│── cv.pkl
-│── requirements.txt
-│── README.md
+```
+streamlit-app/
+├── app.py
+├── helper.py
+├── model.pkl
+├── cv.pkl
+├── requirements.txt
+└── README.md
 ```
 
----
-
-## Installation
-
-Clone the repository:
+## ⚙️ Run Locally
 
 ```bash
 git clone https://github.com/krashal02/Duplicate_question_pairs.git
-```
 
-Move to the project folder:
+cd Duplicate_question_pairs/streamlit-app
 
-```bash
-cd Duplicate_question_pairs
-```
-
-Install the dependencies:
-
-```bash
 pip install -r requirements.txt
-```
 
-Run the Streamlit application:
-
-```bash
 streamlit run app.py
 ```
 
----
+## 📌 Model
 
-## Model
+- Algorithm: Random Forest Classifier
+- Vectorizer: CountVectorizer
+- Dataset: Quora Question Pairs
 
-* Algorithm: Random Forest Classifier
-* Text Vectorization: CountVectorizer
-* Model File: `model.pkl`
-* Vectorizer File: `cv.pkl`
-
----
-
-## Future Improvements
-
-* BERT-based Duplicate Question Detection
-* Sentence Transformers Embeddings
-* FAISS Semantic Search
-* Better UI/UX
-* Cloud Deployment using Hugging Face or AWS
-
----
-
-## Author
+## 👨‍💻 Author
 
 **Krashal Yaduvanshi**
-
-LinkedIn: *(Add your LinkedIn profile)*
 
 GitHub: https://github.com/krashal02
